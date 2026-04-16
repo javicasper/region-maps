@@ -59,9 +59,9 @@ map.fitBounds(poly.getBounds().pad(0.1));
 L.control.layers(null,{
   "Nuevas polígono (22)":newLayer,
   "Originales dentro (17)":origLayer,
-  "Perdidas fuera (3)":lostLayer
+  "Fuera del polígono (3)":lostLayer
 },{collapsed:false}).addTo(map);
 const legend=L.control({position:"bottomright"});
-legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa Vicentina</h4><i style='background:#3498db'></i> Originales dentro: 17<br><i style='background:#2ecc71'></i> Nuevas polígono: 22<br><i style='background:#e74c3c'></i> Perdidas: 3<br><hr style='margin:4px 0'><b>Total polígono: 39</b>";return div;};
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa Vicentina</h4><i style='background:#3498db'></i> Originales dentro: 17<br><i style='background:#2ecc71'></i> Nuevas polígono: 22<br><i style='background:#e74c3c'></i> Fuera del polígono: 3<br><hr style='margin:4px 0'><b>Total polígono: 39</b>";return div;};
 legend.addTo(map);
 </script></body></html>

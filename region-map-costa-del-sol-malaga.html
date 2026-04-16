@@ -112,9 +112,9 @@ map.fitBounds(poly.getBounds().pad(0.1));
 L.control.layers(null,{
   "Nuevas polígono (59)":newLayer,
   "Originales dentro (33)":origLayer,
-  "Perdidas fuera (3)":lostLayer
+  "Fuera del polígono (3)":lostLayer
 },{collapsed:false}).addTo(map);
 const legend=L.control({position:"bottomright"});
-legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa Del Sol - Málaga</h4><i style='background:#3498db'></i> Originales dentro: 33<br><i style='background:#2ecc71'></i> Nuevas polígono: 59<br><i style='background:#e74c3c'></i> Perdidas: 3<br><hr style='margin:4px 0'><b>Total polígono: 92</b>";return div;};
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa Del Sol - Málaga</h4><i style='background:#3498db'></i> Originales dentro: 33<br><i style='background:#2ecc71'></i> Nuevas polígono: 59<br><i style='background:#e74c3c'></i> Fuera del polígono: 3<br><hr style='margin:4px 0'><b>Total polígono: 92</b>";return div;};
 legend.addTo(map);
 </script></body></html>

@@ -243,9 +243,9 @@ map.fitBounds(poly.getBounds().pad(0.1));
 L.control.layers(null,{
   "Nuevas polígono (156)":newLayer,
   "Originales dentro (62)":origLayer,
-  "Perdidas fuera (8)":lostLayer
+  "Fuera del polígono (8)":lostLayer
 },{collapsed:false}).addTo(map);
 const legend=L.control({position:"bottomright"});
-legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa de Cantabria</h4><i style='background:#3498db'></i> Originales dentro: 62<br><i style='background:#2ecc71'></i> Nuevas polígono: 156<br><i style='background:#e74c3c'></i> Perdidas: 8<br><hr style='margin:4px 0'><b>Total polígono: 218</b>";return div;};
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa de Cantabria</h4><i style='background:#3498db'></i> Originales dentro: 62<br><i style='background:#2ecc71'></i> Nuevas polígono: 156<br><i style='background:#e74c3c'></i> Fuera del polígono: 8<br><hr style='margin:4px 0'><b>Total polígono: 218</b>";return div;};
 legend.addTo(map);
 </script></body></html>
