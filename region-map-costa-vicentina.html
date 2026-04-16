@@ -9,7 +9,7 @@
 <script>
 const map=L.map("map").setView([37.543733,-8.830706375],10);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
-const poly=L.polygon([[37.044803,-9.074141],[37.478797,-8.887374],[38.033614,-8.919594],[38.023337,-8.791508],[37.92645,-8.710115],[37.592553,-8.589265],[37.285565,-8.767793],[36.964745,-8.905861]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const poly=L.polygon([[37.044803,-9.074141],[37.478797,-8.887374],[38.033614,-8.919594],[38.023337,-8.791508],[37.92645,-8.710115],[37.592553,-8.589265],[37.285565,-8.767793],[36.964745,-8.905861]],{color:"#e67e22",weight:2,dashArray:"6 4",fillColor:"#e67e22",fillOpacity:0.04}).addTo(map);
 const newLayer=L.layerGroup().addTo(map);
 const origLayer=L.layerGroup().addTo(map);
 const lostLayer=L.layerGroup().addTo(map);

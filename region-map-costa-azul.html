@@ -9,7 +9,7 @@
 <script>
 const map=L.map("map").setView([38.66975176923077,-8.991657307692309],10);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
-const poly=L.polygon([[38.473845,-9.324159],[38.625817,-9.219102],[38.662452,-9.151467],[38.656906,-9.032849],[38.673435,-8.930968],[38.773519,-8.919725],[38.893498,-8.994226],[38.937925,-8.984784],[38.963107,-8.96161],[38.670595,-8.615541],[38.573227,-8.64026],[38.44481,-8.919038],[38.357637,-9.197816]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const poly=L.polygon([[38.473845,-9.324159],[38.625817,-9.219102],[38.662452,-9.151467],[38.656906,-9.032849],[38.673435,-8.930968],[38.773519,-8.919725],[38.893498,-8.994226],[38.937925,-8.984784],[38.963107,-8.96161],[38.670595,-8.615541],[38.573227,-8.64026],[38.44481,-8.919038],[38.357637,-9.197816]],{color:"#e67e22",weight:2,dashArray:"6 4",fillColor:"#e67e22",fillOpacity:0.04}).addTo(map);
 const newLayer=L.layerGroup().addTo(map);
 const origLayer=L.layerGroup().addTo(map);
 const lostLayer=L.layerGroup().addTo(map);
