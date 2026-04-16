@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head>
+<title>Maspalomas -  Gran Canaria</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font-family:sans-serif}#map{height:100vh;width:100%}.legend{background:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1.8}.legend h4{margin:0 0 6px}.legend i{width:12px;height:12px;display:inline-block;margin-right:6px;border-radius:50%}</style>
+</head><body><div id="map"></div>
+<script>
+const map=L.map("map").setView([27.758021548387095,-15.580803935483875],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+const poly=L.polygon([[27.753238,-15.621761],[27.755371,-15.618919],[27.757055,-15.614979],[27.760065,-15.609618],[27.763973,-15.603918],[27.768813,-15.598432],[27.770295,-15.595265],[27.771254,-15.591252],[27.772708,-15.581826],[27.772332,-15.578443],[27.771283,-15.575906],[27.769091,-15.570966],[27.768107,-15.567947],[27.767646,-15.564589],[27.76766,-15.56155],[27.768571,-15.558596],[27.770815,-15.555917],[27.768008,-15.554998],[27.766913,-15.554231],[27.764914,-15.553],[27.758495,-15.563516],[27.75658,-15.565061],[27.753394,-15.566352],[27.740025,-15.568113],[27.737341,-15.569423],[27.736871,-15.570024],[27.7354,-15.578454],[27.735496,-15.584827],[27.73587,-15.590228],[27.734056,-15.599846],[27.747028,-15.616965]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const newLayer=L.layerGroup().addTo(map);
+const origLayer=L.layerGroup().addTo(map);
+const lostLayer=L.layerGroup().addTo(map);
+L.circleMarker([27.769037,-15.585992],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>San Fernando</b><br>CT055371<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([27.759501,-15.5756],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Playa del Inglés</b><br>CT052785<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([27.741915,-15.604872],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Meloneras</b><br>CT053372<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([27.75277,-15.59708],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Maspalomas</b><br>CT052766<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([27.76,-15.601],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Sonnenland</b><br>CT053849<br>Nueva (polígono)").addTo(newLayer);
+
+L.circleMarker([27.925114,-15.573024],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>San Bartolomé de Tirajana</b><br>CT052788<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+map.fitBounds(poly.getBounds().pad(0.1));
+L.control.layers(null,{
+  "Nuevas polígono (5)":newLayer,
+  "Originales dentro (0)":origLayer,
+  "Perdidas fuera (1)":lostLayer
+},{collapsed:false}).addTo(map);
+const legend=L.control({position:"bottomright"});
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Maspalomas -  Gran Canaria</h4><i style='background:#3498db'></i> Originales dentro: 0<br><i style='background:#2ecc71'></i> Nuevas polígono: 5<br><i style='background:#e74c3c'></i> Perdidas: 1<br><hr style='margin:4px 0'><b>Total polígono: 5</b>";return div;};
+legend.addTo(map);
+</script></body></html>

@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html><head>
+<title>Regiones ES+PT — ciudades vs polígono</title>
+<meta charset="utf-8">
+<style>
+  body{font-family:system-ui,sans-serif;max-width:1200px;margin:20px auto;padding:0 20px}
+  h1{margin-bottom:4px}
+  .summary{color:#666;margin-bottom:20px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border:1px solid #ddd;padding:6px 10px}
+  th{background:#f5f5f5;position:sticky;top:0;cursor:pointer}
+  th:hover{background:#e8e8e8}
+  tr:hover{background:#f9f9f9}
+  a{color:#2980b9;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .legend{display:flex;gap:20px;margin:12px 0}
+  .legend span{display:flex;align-items:center;gap:4px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+</head><body>
+<h1>Regiones ES + PT — ciudades vs polígono</h1>
+<p class="summary">97 regiones · 5756 ciudades asignadas · 15146 en polígonos · <span style="color:#2ecc71">+9773 nuevas</span> · <span style="color:#e74c3c">383 perdidas</span></p>
+<div class="legend">
+  <span><span class="dot" style="background:#3498db"></span> Originales dentro</span>
+  <span><span class="dot" style="background:#2ecc71"></span> Nuevas del polígono</span>
+  <span><span class="dot" style="background:#e74c3c"></span> Perdidas (fuera)</span>
+</div>
+<table id="t">
+<thead><tr>
+  <th onclick="sortTable(0)">País</th>
+  <th onclick="sortTable(1)">Tipo</th>
+  <th onclick="sortTable(2)">Región</th>
+  <th onclick="sortTable(3)">Asignadas</th>
+  <th onclick="sortTable(4)">Polígono</th>
+  <th onclick="sortTable(5)">Nuevas</th>
+  <th onclick="sortTable(6)">Perdidas</th>
+  <th onclick="sortTable(7)">Puntos</th>
+</tr></thead>
+<tbody>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-cabo-de-gata.html">Cabo de Gata</a></td>
+        <td style="text-align:right">11</td>
+        <td style="text-align:right">13</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+5</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">625</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-ceuta.html">Ceuta</a></td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">792</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-azahar-castellon.html">Costa Azahar - Castellón</a></td>
+        <td style="text-align:right">24</td>
+        <td style="text-align:right">37</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+13</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">5</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-ballena.html">Costa Ballena</a></td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">7</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-blanca-alicante.html">Costa Blanca - Alicante</a></td>
+        <td style="text-align:right">65</td>
+        <td style="text-align:right">165</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+103</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">13</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-brava-gerona.html">Costa Brava - Gerona</a></td>
+        <td style="text-align:right">66</td>
+        <td style="text-align:right">139</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+77</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">4</span></td>
+        <td style="text-align:right">24</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-calida-murcia.html">Costa Calida - Murcia</a></td>
+        <td style="text-align:right">15</td>
+        <td style="text-align:right">78</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+65</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">27</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-de-almeria.html">Costa de Almería</a></td>
+        <td style="text-align:right">16</td>
+        <td style="text-align:right">34</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+20</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">14</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-de-asturias.html">Costa de Asturias</a></td>
+        <td style="text-align:right">71</td>
+        <td style="text-align:right">252</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+184</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">16</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-de-cantabria.html">Costa de Cantabria</a></td>
+        <td style="text-align:right">70</td>
+        <td style="text-align:right">218</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+156</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">8</span></td>
+        <td style="text-align:right">25</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-de-la-luz.html">Costa de la Luz</a></td>
+        <td style="text-align:right">100</td>
+        <td style="text-align:right">252</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+154</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">29</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-de-la-luz-cadiz.html">Costa de La Luz Cádiz</a></td>
+        <td style="text-align:right">36</td>
+        <td style="text-align:right">73</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+38</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">20</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-de-la-luz-huelva.html">Costa de la Luz Huelva</a></td>
+        <td style="text-align:right">22</td>
+        <td style="text-align:right">43</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+21</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">27</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-del-sol-malaga.html">Costa Del Sol - Málaga</a></td>
+        <td style="text-align:right">36</td>
+        <td style="text-align:right">92</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+59</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">17</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-dorada.html">Costa Dorada</a></td>
+        <td style="text-align:right">68</td>
+        <td style="text-align:right">147</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+80</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">28</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-garraf-barcelona.html">Costa Garraf - Barcelona</a></td>
+        <td style="text-align:right">8</td>
+        <td style="text-align:right">15</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+7</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">642</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-tropical-granada.html">Costa Tropical - Granada</a></td>
+        <td style="text-align:right">15</td>
+        <td style="text-align:right">37</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+23</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">3520</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-valenciana.html">Costa Valenciana</a></td>
+        <td style="text-align:right">111</td>
+        <td style="text-align:right">334</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+225</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">18</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-granada-provincia.html">Granada Provincia</a></td>
+        <td style="text-align:right">120</td>
+        <td style="text-align:right">244</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+126</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">7484</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-el-hierro.html">Isla de El Hierro</a></td>
+        <td style="text-align:right">7</td>
+        <td style="text-align:right">26</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+19</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">2582</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-formentera.html">Isla de Formentera</a></td>
+        <td style="text-align:right">5</td>
+        <td style="text-align:right">10</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+5</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">2934</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-fuerteventura.html">Isla de Fuerteventura</a></td>
+        <td style="text-align:right">20</td>
+        <td style="text-align:right">52</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+34</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">2386</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-gran-canaria.html">Isla de Gran Canaria</a></td>
+        <td style="text-align:right">42</td>
+        <td style="text-align:right">120</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+80</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">2761</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-ibiza.html">Isla de Ibiza</a></td>
+        <td style="text-align:right">30</td>
+        <td style="text-align:right">40</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+11</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">10835</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-la-gomera.html">Isla de la Gomera</a></td>
+        <td style="text-align:right">8</td>
+        <td style="text-align:right">19</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+11</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">8906</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-la-palma.html">Isla de La Palma</a></td>
+        <td style="text-align:right">17</td>
+        <td style="text-align:right">60</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+43</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">14582</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-lanzarote.html">Isla de Lanzarote</a></td>
+        <td style="text-align:right">28</td>
+        <td style="text-align:right">54</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+27</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">2875</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-mallorca.html">Isla de Mallorca</a></td>
+        <td style="text-align:right">168</td>
+        <td style="text-align:right">168</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">38379</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-menorca.html">Isla de Menorca</a></td>
+        <td style="text-align:right">36</td>
+        <td style="text-align:right">43</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+9</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">14895</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-tenerife.html">Isla de Tenerife</a></td>
+        <td style="text-align:right">57</td>
+        <td style="text-align:right">181</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+125</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">2511</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-maspalomas-gran-canaria.html">Maspalomas -  Gran Canaria</a></td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right">5</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+5</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">31</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-melilla.html">Melilla</a></td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">939</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-murcia-provincia.html">Murcia Provincia</a></td>
+        <td style="text-align:right">39</td>
+        <td style="text-align:right">31</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+25</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">33</span></td>
+        <td style="text-align:right">1340</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-navarra-provincia.html">Navarra Provincia</a></td>
+        <td style="text-align:right">100</td>
+        <td style="text-align:right">319</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+221</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">6736</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-palencia-provincia.html">Palencia Provincia</a></td>
+        <td style="text-align:right">40</td>
+        <td style="text-align:right">92</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+59</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">7</span></td>
+        <td style="text-align:right">3266</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-alava.html">Provincia de Alava</a></td>
+        <td style="text-align:right">29</td>
+        <td style="text-align:right">97</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+70</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">6580</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-albacete.html">Provincia de Albacete</a></td>
+        <td style="text-align:right">46</td>
+        <td style="text-align:right">109</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+63</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">5035</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-alicante.html">Provincia de Alicante</a></td>
+        <td style="text-align:right">107</td>
+        <td style="text-align:right">244</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+140</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">11647</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-almeria.html">Provincia de Almería</a></td>
+        <td style="text-align:right">60</td>
+        <td style="text-align:right">146</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+89</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">11068</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-asturias.html">Provincia de Asturias</a></td>
+        <td style="text-align:right">155</td>
+        <td style="text-align:right">671</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+516</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">21659</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-badajoz.html">Provincia de Badajoz</a></td>
+        <td style="text-align:right">61</td>
+        <td style="text-align:right">109</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+48</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">10631</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-barcelona.html">Provincia de Barcelona</a></td>
+        <td style="text-align:right">153</td>
+        <td style="text-align:right">312</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+159</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">10230</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-burgos.html">Provincia de Burgos</a></td>
+        <td style="text-align:right">79</td>
+        <td style="text-align:right">248</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+170</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">6839</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-caceres.html">Provincia de Cáceres</a></td>
+        <td style="text-align:right">106</td>
+        <td style="text-align:right">195</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+90</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">7632</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-cadiz.html">Provincia de Cadiz</a></td>
+        <td style="text-align:right">53</td>
+        <td style="text-align:right">95</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+43</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">9198</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-cantabria.html">Provincia de Cantabria</a></td>
+        <td style="text-align:right">158</td>
+        <td style="text-align:right">471</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+315</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">24441</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-castellon.html">Provincia de Castellon</a></td>
+        <td style="text-align:right">71</td>
+        <td style="text-align:right">140</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+69</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">7607</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-ciudad-real.html">Provincia de Ciudad Real</a></td>
+        <td style="text-align:right">48</td>
+        <td style="text-align:right">82</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+37</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">5544</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-cordoba.html">Provincia de Cordoba</a></td>
+        <td style="text-align:right">50</td>
+        <td style="text-align:right">99</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+51</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">7479</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-cuenca.html">Provincia de Cuenca</a></td>
+        <td style="text-align:right">45</td>
+        <td style="text-align:right">139</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+95</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">5268</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-gerona.html">Provincia de Gerona</a></td>
+        <td style="text-align:right">170</td>
+        <td style="text-align:right">340</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+178</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">8</span></td>
+        <td style="text-align:right">33607</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-guadalajara.html">Provincia de Guadalajara</a></td>
+        <td style="text-align:right">47</td>
+        <td style="text-align:right">148</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+102</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">4703</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-huesca.html">Provincia de Huesca</a></td>
+        <td style="text-align:right">97</td>
+        <td style="text-align:right">281</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+185</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">6680</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-jaen.html">Provincia de Jaen</a></td>
+        <td style="text-align:right">61</td>
+        <td style="text-align:right">133</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+72</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">5764</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-la-coruna.html">Provincia de La Coruña</a></td>
+        <td style="text-align:right">116</td>
+        <td style="text-align:right">345</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+232</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">2872</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-leon.html">Provincia de Leon</a></td>
+        <td style="text-align:right">96</td>
+        <td style="text-align:right">299</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+205</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">4866</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-lerida.html">Provincia de Lérida</a></td>
+        <td style="text-align:right">119</td>
+        <td style="text-align:right">333</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+218</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">4</span></td>
+        <td style="text-align:right">5724</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-lugo.html">Provincia de Lugo</a></td>
+        <td style="text-align:right">51</td>
+        <td style="text-align:right">179</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+129</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">12719</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-madrid.html">Provincia de Madrid</a></td>
+        <td style="text-align:right">87</td>
+        <td style="text-align:right">5</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+4</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">86</span></td>
+        <td style="text-align:right">1621</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-malaga.html">Provincia de Málaga</a></td>
+        <td style="text-align:right">80</td>
+        <td style="text-align:right">5</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+3</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">78</span></td>
+        <td style="text-align:right">2519</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-orense.html">Provincia de Orense</a></td>
+        <td style="text-align:right">44</td>
+        <td style="text-align:right">182</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+139</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">4575</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-pontevedra.html">Provincia de Pontevedra</a></td>
+        <td style="text-align:right">75</td>
+        <td style="text-align:right">254</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+180</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">2936</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-salamanca.html">Provincia de Salamanca</a></td>
+        <td style="text-align:right">62</td>
+        <td style="text-align:right">150</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+97</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">9</span></td>
+        <td style="text-align:right">5559</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-segovia.html">Provincia de Segovia</a></td>
+        <td style="text-align:right">53</td>
+        <td style="text-align:right">189</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+136</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">2649</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-sevilla.html">Provincia de Sevilla</a></td>
+        <td style="text-align:right">65</td>
+        <td style="text-align:right">119</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+58</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">4</span></td>
+        <td style="text-align:right">7636</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-teruel.html">Provincia de Teruel</a></td>
+        <td style="text-align:right">80</td>
+        <td style="text-align:right">159</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+80</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">5903</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-toledo.html">Provincia de Toledo</a></td>
+        <td style="text-align:right">79</td>
+        <td style="text-align:right">160</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+85</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">4</span></td>
+        <td style="text-align:right">6014</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-valencia.html">Provincia de Valencia</a></td>
+        <td style="text-align:right">103</td>
+        <td style="text-align:right">259</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+160</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">4</span></td>
+        <td style="text-align:right">7830</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-valladolid.html">Provincia de Valladolid</a></td>
+        <td style="text-align:right">35</td>
+        <td style="text-align:right">99</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+67</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">3032</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-vizcaya.html">Provincia de Vizcaya</a></td>
+        <td style="text-align:right">61</td>
+        <td style="text-align:right">142</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+83</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">12367</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-zamora.html">Provincia de Zamora</a></td>
+        <td style="text-align:right">36</td>
+        <td style="text-align:right">123</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+87</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">4376</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-de-zaragoza.html">Provincia de Zaragoza</a></td>
+        <td style="text-align:right">34</td>
+        <td style="text-align:right">133</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+99</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">7041</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-huelva.html">Provincia Huelva</a></td>
+        <td style="text-align:right">52</td>
+        <td style="text-align:right">104</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+52</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">7027</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-la-rioja.html">Provincia La Rioja</a></td>
+        <td style="text-align:right">51</td>
+        <td style="text-align:right">123</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+72</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">3733</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-provincia-soria.html">Provincia Soria</a></td>
+        <td style="text-align:right">38</td>
+        <td style="text-align:right">118</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+82</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">2928</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>ES</td>
+        <td>default</td>
+        <td><a href="region-map-tarragona-provincia.html">Tarragona Provincia</a></td>
+        <td style="text-align:right">111</td>
+        <td style="text-align:right">220</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+110</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">14387</td>
+      </tr>
+<tr>
+        <td>ES</td>
+        <td>coast</td>
+        <td><a href="region-map-tenerife-sur.html">Tenerife Sur</a></td>
+        <td style="text-align:right">14</td>
+        <td style="text-align:right">35</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+21</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">18</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-alentejo.html">Alentejo</a></td>
+        <td style="text-align:right">102</td>
+        <td style="text-align:right">290</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+190</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">130</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-algarve.html">Algarve</a></td>
+        <td style="text-align:right">58</td>
+        <td style="text-align:right">222</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+166</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">49</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-centro-portugal.html">Centro Portugal</a></td>
+        <td style="text-align:right">340</td>
+        <td style="text-align:right">1196</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+862</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">6</span></td>
+        <td style="text-align:right">149</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-alentejana.html">Costa Alentejana</a></td>
+        <td style="text-align:right">31</td>
+        <td style="text-align:right">61</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+35</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">5</span></td>
+        <td style="text-align:right">6</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-costa-azul.html">Costa Azul</a></td>
+        <td style="text-align:right">30</td>
+        <td style="text-align:right">56</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+31</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">5</span></td>
+        <td style="text-align:right">13</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-de-prata.html">Costa de Prata</a></td>
+        <td style="text-align:right">4</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">4</span></td>
+        <td style="text-align:right">6</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-verde.html">Costa Verde</a></td>
+        <td style="text-align:right">128</td>
+        <td style="text-align:right">443</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+324</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">9</span></td>
+        <td style="text-align:right">11</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>coast</td>
+        <td><a href="region-map-costa-vicentina.html">Costa Vicentina</a></td>
+        <td style="text-align:right">20</td>
+        <td style="text-align:right">39</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+22</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">3</span></td>
+        <td style="text-align:right">8</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-faial.html">Isla de Faial</a></td>
+        <td style="text-align:right">2</td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">3868</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-flores.html">Isla de Flores</a></td>
+        <td style="text-align:right">2</td>
+        <td style="text-align:right">3</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+2</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">2940</td>
+      </tr>
+<tr>
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-santa-maria.html">Isla de Santa Maria</a></td>
+        <td style="text-align:right">2</td>
+        <td style="text-align:right">8</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+6</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">1343</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-sao-jorge.html">Isla de Sao Jorge</a></td>
+        <td style="text-align:right">7</td>
+        <td style="text-align:right">10</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+5</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">2</span></td>
+        <td style="text-align:right">1406</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-de-sao-miguel.html">Isla de Sao Miguel</a></td>
+        <td style="text-align:right">31</td>
+        <td style="text-align:right">61</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+31</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">3232</td>
+      </tr>
+<tr>
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-do-pico.html">Isla do Pico</a></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">1</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+1</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">163</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-graciosa.html">Isla Graciosa</a></td>
+        <td style="text-align:right">3</td>
+        <td style="text-align:right">5</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+3</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">4517</td>
+      </tr>
+<tr>
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-isla-terceira.html">Isla Terceira</a></td>
+        <td style="text-align:right">15</td>
+        <td style="text-align:right">30</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+15</span></td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">1835</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-madeira.html">Madeira</a></td>
+        <td style="text-align:right">40</td>
+        <td style="text-align:right">83</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+44</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">1</span></td>
+        <td style="text-align:right">9</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-norte-de-portugal.html">Norte de Portugal</a></td>
+        <td style="text-align:right">311</td>
+        <td style="text-align:right">1359</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+1052</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">4</span></td>
+        <td style="text-align:right">10</td>
+      </tr>
+<tr>
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-porto-santo.html">Porto Santo</a></td>
+        <td style="text-align:right">3</td>
+        <td style="text-align:right">3</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">0</td>
+        <td style="text-align:right">1374</td>
+      </tr>
+<tr style="background:#fff3f3">
+        <td>PT</td>
+        <td>default</td>
+        <td><a href="region-map-sierra-da-estrella.html">Sierra da Estrella</a></td>
+        <td style="text-align:right">34</td>
+        <td style="text-align:right">86</td>
+        <td style="text-align:right"><span style="color:#2ecc71;font-weight:bold">+63</span></td>
+        <td style="text-align:right"><span style="color:#e74c3c;font-weight:bold">11</span></td>
+        <td style="text-align:right">44</td>
+      </tr>
+</tbody>
+</table>
+<script>
+let sortDir={};
+function sortTable(col){
+  const table=document.getElementById("t");
+  const tbody=table.tBodies[0];
+  const rows=Array.from(tbody.rows);
+  sortDir[col]=!sortDir[col];
+  const dir=sortDir[col]?1:-1;
+  rows.sort((a,b)=>{
+    let va=a.cells[col].textContent.replace(/[^0-9a-zA-Z.-]/g,"");
+    let vb=b.cells[col].textContent.replace(/[^0-9a-zA-Z.-]/g,"");
+    const na=parseFloat(va),nb=parseFloat(vb);
+    if(!isNaN(na)&&!isNaN(nb))return(na-nb)*dir;
+    return va.localeCompare(vb)*dir;
+  });
+  rows.forEach(row=>tbody.appendChild(row));
+}
+</script>
+</body></html>

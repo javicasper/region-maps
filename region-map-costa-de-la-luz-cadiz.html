@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head>
+<title>Costa de La Luz Cádiz</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font-family:sans-serif}#map{height:100vh;width:100%}.legend{background:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1.8}.legend h4{margin:0 0 6px}.legend i{width:12px;height:12px;display:inline-block;margin-right:6px;border-radius:50%}</style>
+</head><body><div id="map"></div>
+<script>
+const map=L.map("map").setView([36.53986365,-5.88324765],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+const poly=L.polygon([[36.740544,-6.469359],[36.769712,-6.402028],[36.80234,-6.341194],[36.837037,-6.35787],[36.898038,-6.341142],[36.913071,-6.274294],[36.884504,-6.150129],[36.856035,-6.111009],[36.848635,-5.950945],[36.719811,-5.941807],[36.663438,-5.858836],[36.503441,-5.618283],[36.520598,-5.419942],[36.189061,-5.167023],[36.153479,-5.337389],[36.155736,-5.350829],[36.153608,-5.364354],[36.066537,-5.41262],[35.952938,-5.607998],[36.16871,-6.187902]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const newLayer=L.layerGroup().addTo(map);
+const origLayer=L.layerGroup().addTo(map);
+const lostLayer=L.layerGroup().addTo(map);
+L.circleMarker([36.35293,-6.16124],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Novo Sancti Petri</b><br>CT053004<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.349998,-6.13333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Campano</b><br>CT053943<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.316005,-6.150569],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Roche</b><br>CT053507<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.234001,-6.068],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Palmar</b><br>CT053014<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.2421,-5.9246],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Soto</b><br>CT054253<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.271,-5.986],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>La Muela</b><br>CT054829<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.358101,-5.9785],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Los Naveros</b><br>CT058823<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.370743,-5.873137],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Los Badalejos</b><br>CT060576<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.358002,-5.867],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Malcocinado</b><br>CT056455<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.242352,-5.889148],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Cañal</b><br>CT057746<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.16178,-5.81617],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>La Zarzuela</b><br>CT057423<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.144321,-5.801811],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Almarchal</b><br>CT061376<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.183998,-5.758],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Tahivilla</b><br>CT056424<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.077953,-5.734666],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>EL Chaparral</b><br>CT058638<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.091,-5.719],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Betis</b><br>CT056581<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.238847,-5.318883],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Alcaidesa</b><br>CT053206<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.299999,-5.3],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Pueblo Nuevo de Guadiaro</b><br>CT056149<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.3417,-5.31982],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>San Martín del Tesorillo</b><br>CT056340<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.466773,-5.41261],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>San Pablo</b><br>CT055260<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.4333,-5.45],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Jimena de la Frontera</b><br>CT053563<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.205299,-5.42167],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Tarraguilla</b><br>CT060440<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.1833,-5.43333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Palmones</b><br>CT056061<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.14387,-5.70006],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Facinas</b><br>CT053822<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.849998,-6.03333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Cuervo</b><br>CT056347<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.608331,-5.944102],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Torrecera</b><br>CT059025<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.6833,-6],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Alcántara</b><br>CT058852<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.649168,-5.933888],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>La Barca de la Florida</b><br>CT054695<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.7444,-6.06],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Jerez de la Frontera</b><br>CT059326<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.700001,-6.11667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Bogás</b><br>CT059669<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.5,-6.15],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Barrio de Jarana</b><br>CT060999<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.516701,-6.23333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Trocadero</b><br>CT055419<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.585602,-6.26611],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Vista Hermosa</b><br>CT058418<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.5825,-6.26667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Santa Isabel</b><br>CT057017<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.603298,-6.27667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Inmaculada</b><br>CT059264<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.75,-6.4],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Costa de Sanlúcar</b><br>CT059891<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.766701,-6.38333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>La Jara</b><br>CT059754<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.866699,-6.16667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Trebujena</b><br>CT058640<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.700001,-6.41667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Costa Ballena</b><br>CT053457<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([36.18343,-5.49281],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Los Barrios</b><br>CT000048<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.276402,-6.0875],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Conil de la Frontera</b><br>CT052747<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.529514,-6.295139],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Cádiz</b><br>CT052751<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.41911,-6.14607],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Chiclana de la Frontera</b><br>CT052757<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.012501,-5.60556],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Tarifa</b><br>CT052770<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.600357,-6.225275],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>El Puerto de Santa María</b><br>CT052780<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.77613,-6.35351],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Sanlúcar de Barrameda</b><br>CT052781<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.68145,-6.137935],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Jerez de la Frontera</b><br>CT052782<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.25,-5.96667],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Vejer de la Frontera</b><br>CT052799<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.135601,-5.84528],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Zahara de los Atunes</b><br>CT052858<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.189701,-5.92167],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Barbate</b><br>CT052866<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.62286,-6.35996],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Rota</b><br>CT052884<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.733299,-6.43333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Chipiona</b><br>CT052895<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.45787,-6.20486],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>San Fernando</b><br>CT053057<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.186035,-6.014376],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Los Caños de Meca</b><br>CT053080<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.201,-6.039],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Zahora</b><br>CT053083<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.13108,-5.44871],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Algeciras</b><br>CT053110<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.1679,-5.34714],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>La Línea de la Concepción</b><br>CT053173<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.52869,-6.19022],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Puerto Real</b><br>CT053203<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.2094,-5.38528],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>San Roque</b><br>CT053254<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.45767,-5.92727],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Medina Sidonia</b><br>CT053283<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.299999,-5.2694],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Sotogrande</b><br>CT053287<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.345053,-5.815218],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Benalup-Casas Viejas</b><br>CT053337<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.088299,-5.77528],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Bolonia</b><br>CT053421<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.46188,-5.72389],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Alcalá de los Gazules</b><br>CT053501<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.368205,-6.097561],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Hozanejos</b><br>CT053890<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.294102,-5.27438],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Torreguadiaro</b><br>CT053993<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.381158,-6.197292],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Poblado de Sancti Petri</b><br>CT054533<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.3167,-5.45],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Castellar de la Frontera</b><br>CT055145<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.29,-5.3],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Guadiaro</b><br>CT055150<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.799999,-6.33333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Bonanza</b><br>CT056244<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.52177,-5.86717],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Paterna de Rivera</b><br>CT056599<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.605904,-5.799405],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>San Jose del Valle</b><br>CT057051<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.305818,-5.29203],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>San Enrique de Guadiaro</b><br>CT057174<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.07,-5.523],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>El Bujeo</b><br>CT060919<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([36.516701,-5.31667],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Gaucín</b><br>CT053313<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+map.fitBounds(poly.getBounds().pad(0.1));
+L.control.layers(null,{
+  "Nuevas polígono (38)":newLayer,
+  "Originales dentro (35)":origLayer,
+  "Perdidas fuera (1)":lostLayer
+},{collapsed:false}).addTo(map);
+const legend=L.control({position:"bottomright"});
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa de La Luz Cádiz</h4><i style='background:#3498db'></i> Originales dentro: 35<br><i style='background:#2ecc71'></i> Nuevas polígono: 38<br><i style='background:#e74c3c'></i> Perdidas: 1<br><hr style='margin:4px 0'><b>Total polígono: 73</b>";return div;};
+legend.addTo(map);
+</script></body></html>

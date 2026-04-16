@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head>
+<title>Costa de Prata</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font-family:sans-serif}#map{height:100vh;width:100%}.legend{background:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1.8}.legend h4{margin:0 0 6px}.legend i{width:12px;height:12px;display:inline-block;margin-right:6px;border-radius:50%}</style>
+</head><body><div id="map"></div>
+<script>
+const map=L.map("map").setView([40.81325733333333,-8.662080166666668],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+const poly=L.polygon([[40.779005,-8.714952],[40.87253,-8.682336],[40.860068,-8.632898],[40.814872,-8.615045],[40.785244,-8.642854],[40.767825,-8.684396]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const newLayer=L.layerGroup().addTo(map);
+const origLayer=L.layerGroup().addTo(map);
+const lostLayer=L.layerGroup().addTo(map);
+
+
+L.circleMarker([40.85963,-8.62535],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Ovar</b><br>CT062623<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.76044,-8.70654],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Torreira</b><br>CT062697<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.733299,-8.63333],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Murtosa</b><br>CT063002<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.866699,-8.6],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>São João</b><br>CT064453<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+map.fitBounds(poly.getBounds().pad(0.1));
+L.control.layers(null,{
+  "Nuevas polígono (0)":newLayer,
+  "Originales dentro (0)":origLayer,
+  "Perdidas fuera (4)":lostLayer
+},{collapsed:false}).addTo(map);
+const legend=L.control({position:"bottomright"});
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa de Prata</h4><i style='background:#3498db'></i> Originales dentro: 0<br><i style='background:#2ecc71'></i> Nuevas polígono: 0<br><i style='background:#e74c3c'></i> Perdidas: 4<br><hr style='margin:4px 0'><b>Total polígono: 0</b>";return div;};
+legend.addTo(map);
+</script></body></html>

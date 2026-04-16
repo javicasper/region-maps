@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head>
+<title>Sierra da Estrella</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font-family:sans-serif}#map{height:100vh;width:100%}.legend{background:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1.8}.legend h4{margin:0 0 6px}.legend i{width:12px;height:12px;display:inline-block;margin-right:6px;border-radius:50%}</style>
+</head><body><div id="map"></div>
+<script>
+const map=L.map("map").setView([40.21149397727273,-7.769144045454544],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+const poly=L.polygon([[40.030012,-8.317403],[40.059449,-8.310537],[40.090974,-8.287191],[40.123535,-8.222646],[40.165526,-8.115529],[40.201198,-8.044118],[40.236851,-7.980947],[40.323807,-7.857351],[40.386598,-7.755727],[40.419148,-7.704701],[40.468138,-7.623891],[40.497646,-7.59222],[40.497385,-7.56896],[40.517224,-7.515401],[40.531838,-7.461843],[40.533926,-7.422017],[40.524531,-7.394552],[40.499474,-7.372579],[40.465004,-7.367086],[40.414835,-7.389058],[40.356257,-7.417898],[40.313337,-7.465963],[40.287153,-7.498922],[40.252574,-7.52879],[40.240945,-7.534198],[40.220845,-7.537417],[40.203754,-7.540807],[40.176544,-7.559432],[40.159623,-7.573251],[40.145124,-7.57986],[40.094126,-7.590932],[40.062602,-7.604665],[40.027909,-7.644491],[40.003719,-7.711782],[39.996355,-7.76946],[39.994251,-7.851857],[39.987938,-7.932882],[39.972153,-7.996053],[39.955312,-8.066091],[39.951101,-8.134755],[39.954259,-8.182821],[39.966891,-8.233632],[39.987938,-8.277578],[40.007926,-8.305044]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const newLayer=L.layerGroup().addTo(map);
+const origLayer=L.layerGroup().addTo(map);
+const lostLayer=L.layerGroup().addTo(map);
+L.circleMarker([39.966702,-8.13333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Ouzenda</b><br>CT063899<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.03549,-8.063387],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Chã de Alvares</b><br>CT064357<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.133301,-8.13333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Ladeiras</b><br>CT065079<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.1833,-8.05],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Celavisa</b><br>CT063801<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.14277,-8.00293],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Colmeal</b><br>CT065095<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.150002,-8.01667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Sobral</b><br>CT064411<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.1833,-8.03333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Adcasal</b><br>CT064387<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.166698,-7.98333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Açor</b><br>CT064302<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.166698,-7.98333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Cepos</b><br>CT065383<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.133301,-7.98333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Soito</b><br>CT064807<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.08933,-8.0382],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Malhadas da Serra</b><br>CT064784<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.049999,-8.03333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Pessegueiro</b><br>CT065348<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.0667,-7.96667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Moninho</b><br>CT064396<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.049999,-7.8],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Janeiro de Baixo</b><br>CT063342<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.0667,-7.8],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Janeiro de Cima</b><br>CT000271<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.133301,-7.81667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Unhais-o-Velho</b><br>CT065003<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.216702,-7.93333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Pardieiros</b><br>CT063545<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.233299,-7.91667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Monte Frio</b><br>CT065332<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.233299,-7.95],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Benfeita</b><br>CT063706<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.266701,-7.91667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Anceriz</b><br>CT063345<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.266701,-7.9],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Pomares</b><br>CT063561<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.233299,-7.8],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Chãs de Égua</b><br>CT063928<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.25,-7.8],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Casas Figueiras</b><br>CT064672<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.266701,-7.8],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Casal Vitoreiro</b><br>CT064475<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.283298,-7.83333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Chão Sobral</b><br>CT064207<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.266701,-7.85],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Vale do Torno</b><br>CT064292<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.29477,-7.86573],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Aldeia das Dez</b><br>CT000280<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.3167,-7.86667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>São Sebastião da Feira</b><br>CT064872<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.299999,-7.83333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Alvoco das Várzeas</b><br>CT063387<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.233299,-7.98333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Alqueve</b><br>CT065361<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.049999,-8.15],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Camelo</b><br>CT064901<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.049999,-8.18333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Coentral das Barreiras</b><br>CT063846<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.083302,-8.2],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Candal</b><br>CT063280<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.083302,-8.23333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Talasnal</b><br>CT063043<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.083302,-8.23333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Chiqueiro</b><br>CT065232<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.016701,-8.26667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Alge</b><br>CT063933<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.383301,-7.73333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Vila Cova à Coelheira</b><br>CT064068<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.400002,-7.71667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>São Romão</b><br>CT063832<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.416698,-7.68333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Aldeia da Serra</b><br>CT064791<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.400002,-7.48333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Sameiro</b><br>CT064040<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.40755,-7.40231],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Valhelhas</b><br>CT000297<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.5138,-7.39375],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Videmonte</b><br>CT063023<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.366699,-7.46667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Verdelhos</b><br>CT063629<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.3167,-7.46667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Teixoso</b><br>CT063730<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.266701,-7.56667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Bouça</b><br>CT064898<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.25,-7.58333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Cortes do Meio</b><br>CT062847<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.366699,-7.71667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Lapa dos Dinheiros</b><br>CT063711<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.349998,-7.73333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Sazes da Beira</b><br>CT064534<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.35925,-7.71999],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Valezim</b><br>CT063078<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.366699,-7.75],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Furtado</b><br>CT064360<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.3167,-7.75],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Casal do Rei</b><br>CT063217<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.29541,-7.78401],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Vide</b><br>CT064017<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.3167,-7.73333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Cabeça</b><br>CT064141<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.283298,-7.71667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Aguincho</b><br>CT063361<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.283298,-7.7],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Vasco Esteves de Baixo</b><br>CT064469<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.266701,-7.73333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Teixeira de Baixo</b><br>CT064334<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.216702,-7.75],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Sobral de São Miguel</b><br>CT063296<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.216702,-7.65],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Erada</b><br>CT063882<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.200001,-7.63333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Paul</b><br>CT064458<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.099998,-7.71667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Barroca</b><br>CT063713<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.133301,-7.66667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Silvares</b><br>CT064383<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.099998,-7.63333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Açor</b><br>CT065243<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.133301,-7.61667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Lavacolhos</b><br>CT063251<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.29553,-7.66948],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Alvoco da Serra</b><br>CT000275<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.11113,-8.24457],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Lousã</b><br>CT062627<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.4013,-7.54022],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Manteigas</b><br>CT062663<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.40237,-7.64251],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Sabugueiro</b><br>CT062684<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.15546,-8.11009],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Góis</b><br>CT062715<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.49391,-7.59407],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Gouveia</b><br>CT062723<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.30857,-7.54694],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Penhas da Saúde</b><br>CT062765<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40,-8.21667],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Castanheira de Pêra</b><br>CT062832<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.32469,-7.69026],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Loriga</b><br>CT062839<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.26021,-7.6238],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Unhais da Serra</b><br>CT062900<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.04601,-7.95151],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Pampilhosa da Serra</b><br>CT062962<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.22961,-7.82465],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Piódão</b><br>CT063048<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.06213,-8.27313],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Gondramaz</b><br>CT063074<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.016701,-8.1],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Alvares</b><br>CT063181<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.50795,-7.51658],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Folgosinho</b><br>CT063313<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.25885,-7.94075],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Cerdeira</b><br>CT063659<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.150002,-7.68333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Ourondo</b><br>CT063842<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.333302,-7.83333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Penalva de Alva</b><br>CT063880<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.133301,-8.06667],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Tarrastal</b><br>CT064063<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.200001,-7.56667],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Peso</b><br>CT064179<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.333302,-7.8],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>São Gião</b><br>CT064691<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.1833,-7.7],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Casegas</b><br>CT065341<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.116699,-8.21667],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Vilarinho</b><br>CT065452<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.420601,-7.70305],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Seia</b><br>CT062586<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.28057,-7.50432],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Covilhã</b><br>CT062620<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.53889,-7.26892],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Guarda</b><br>CT062677<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.3601,-7.86218],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Oliveira do Hospital</b><br>CT062781<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.21943,-8.05448],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Arganil</b><br>CT062796<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.09415,-8.33366],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Miranda do Corvo</b><br>CT062813<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([39.91597,-8.14606],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Pedrógão Grande</b><br>CT062827<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([41.666698,-8.18333],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>São Pedro</b><br>CT063327<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.049999,-8.31667],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Cardeal</b><br>CT063813<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.266701,-7.95],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Vinho</b><br>CT064435<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+L.circleMarker([40.283298,-7.5],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Borralheira</b><br>CT064935<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+map.fitBounds(poly.getBounds().pad(0.1));
+L.control.layers(null,{
+  "Nuevas polígono (63)":newLayer,
+  "Originales dentro (23)":origLayer,
+  "Perdidas fuera (11)":lostLayer
+},{collapsed:false}).addTo(map);
+const legend=L.control({position:"bottomright"});
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Sierra da Estrella</h4><i style='background:#3498db'></i> Originales dentro: 23<br><i style='background:#2ecc71'></i> Nuevas polígono: 63<br><i style='background:#e74c3c'></i> Perdidas: 11<br><hr style='margin:4px 0'><b>Total polígono: 86</b>";return div;};
+legend.addTo(map);
+</script></body></html>

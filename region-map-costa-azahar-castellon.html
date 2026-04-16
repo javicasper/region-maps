@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head>
+<title>Costa Azahar - Castellón</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font-family:sans-serif}#map{height:100vh;width:100%}.legend{background:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1.8}.legend h4{margin:0 0 6px}.legend i{width:12px;height:12px;display:inline-block;margin-right:6px;border-radius:50%}</style>
+</head><body><div id="map"></div>
+<script>
+const map=L.map("map").setView([40.0648434,0.055077600000000004],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+const poly=L.polygon([[39.810003,-0.310478],[40.546493,0.431363],[40.503162,0.569639],[39.716662,-0.157096],[39.747897,-0.25804]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const newLayer=L.layerGroup().addTo(map);
+const origLayer=L.layerGroup().addTo(map);
+const lostLayer=L.layerGroup().addTo(map);
+L.circleMarker([39.9333,-0.05],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>San Antonio</b><br>CT057007<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([39.866699,-0.05],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Grao</b><br>CT000198<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([39.866699,-0.05],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Puerto</b><br>CT000222<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([39.849998,-0.133333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Mascarell</b><br>CT058568<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([39.766701,-0.2],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>La Llosa</b><br>CT060573<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([39.75212,-0.22513],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Almenara</b><br>CT054957<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([39.733299,-0.166667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Barrio-Mar</b><br>CT054344<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.133301,0.133333],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>El Borseral</b><br>CT053026<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.0667,0.05],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Las Villas</b><br>CT057788<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.150002,0.166667],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>La Estación</b><br>CT054197<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.24475,0.27559],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Alcossebre</b><br>CT052816<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.133301,0.2],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Torre de la Sal</b><br>CT000213<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([40.349998,0.3],{radius:5,color:"#2ecc71",fillColor:"#2ecc71",fillOpacity:0.8}).bindPopup("<b>Santa Magdalena de Pulpis</b><br>CT058387<br>Nueva (polígono)").addTo(newLayer);
+L.circleMarker([39.983299,-0.033333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Castellón de la Plana</b><br>CT000008<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.780701,-0.187723],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Chilches</b><br>CT000082<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.450001,0.35],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Cálig</b><br>CT000116<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.359798,0.40246],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Peñíscola</b><br>CT052753<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.090199,0.140762],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Oropesa del Mar</b><br>CT052755<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.471001,0.474744],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Vinaròs</b><br>CT052850<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.049999,0.066667],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Benicásim</b><br>CT052872<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.416401,0.42366],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Benicarló</b><br>CT053052<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.808102,-0.146341],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Moncófar</b><br>CT053055<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.900002,-0.066667],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Burriana</b><br>CT053348<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.1548,0.04533],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Cabanes</b><br>CT053364<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.9734,0.013046],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Grao de Castellón</b><br>CT053413<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.22027,0.19534],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Torreblanca</b><br>CT053818<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.9333,-0.1],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Villarreal</b><br>CT054082<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.944801,-0.063595],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Almazora</b><br>CT054430<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.200001,0.233333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Torrenostra</b><br>CT054530<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.299999,0.233333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Alcalá de Chivert</b><br>CT054604<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.04222,-0.07149],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Borriol</b><br>CT055833<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.896435,-0.11281],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Alquerías del Niño Perdido</b><br>CT055898<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.8167,-0.233333],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Vall de Uxó</b><br>CT056153<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([40.099998,0],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Puebla Tornesa</b><br>CT056546<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.8535,-0.15548],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Nules</b><br>CT057467<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.83769,-0.26901],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Alfondeguilla</b><br>CT058048<br>Original (dentro)").addTo(origLayer);
+L.circleMarker([39.858744,-0.183188],{radius:7,color:"#3498db",fillColor:"#3498db",fillOpacity:0.8}).bindPopup("<b>Vilavella</b><br>CT177332<br>Original (dentro)").addTo(origLayer);
+
+map.fitBounds(poly.getBounds().pad(0.1));
+L.control.layers(null,{
+  "Nuevas polígono (13)":newLayer,
+  "Originales dentro (24)":origLayer,
+  "Perdidas fuera (0)":lostLayer
+},{collapsed:false}).addTo(map);
+const legend=L.control({position:"bottomright"});
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa Azahar - Castellón</h4><i style='background:#3498db'></i> Originales dentro: 24<br><i style='background:#2ecc71'></i> Nuevas polígono: 13<br><i style='background:#e74c3c'></i> Perdidas: 0<br><hr style='margin:4px 0'><b>Total polígono: 37</b>";return div;};
+legend.addTo(map);
+</script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head>
+<title>Costa Ballena</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font-family:sans-serif}#map{height:100vh;width:100%}.legend{background:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1.8}.legend h4{margin:0 0 6px}.legend i{width:12px;height:12px;display:inline-block;margin-right:6px;border-radius:50%}</style>
+</head><body><div id="map"></div>
+<script>
+const map=L.map("map").setView([36.67747314285714,-6.404845571428572],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+const poly=L.polygon([[36.690519,-6.421188],[36.695607,-6.40623],[36.686835,-6.403205],[36.677924,-6.400781],[36.667756,-6.391711],[36.65944,-6.401222],[36.664231,-6.409582]],{color:"#888",weight:2,dashArray:"6 4",fillColor:"#888",fillOpacity:0.04}).addTo(map);
+const newLayer=L.layerGroup().addTo(map);
+const origLayer=L.layerGroup().addTo(map);
+const lostLayer=L.layerGroup().addTo(map);
+
+
+L.circleMarker([36.62286,-6.35996],{radius:8,color:"#e74c3c",fillColor:"#e74c3c",fillOpacity:0.8}).bindPopup("<b>Rota</b><br>CT052884<br><span style='color:red'>FUERA del polígono</span>").addTo(lostLayer);
+map.fitBounds(poly.getBounds().pad(0.1));
+L.control.layers(null,{
+  "Nuevas polígono (0)":newLayer,
+  "Originales dentro (0)":origLayer,
+  "Perdidas fuera (1)":lostLayer
+},{collapsed:false}).addTo(map);
+const legend=L.control({position:"bottomright"});
+legend.onAdd=function(){const div=L.DomUtil.create("div","legend");div.innerHTML="<h4>Costa Ballena</h4><i style='background:#3498db'></i> Originales dentro: 0<br><i style='background:#2ecc71'></i> Nuevas polígono: 0<br><i style='background:#e74c3c'></i> Perdidas: 1<br><hr style='margin:4px 0'><b>Total polígono: 0</b>";return div;};
+legend.addTo(map);
+</script></body></html>
